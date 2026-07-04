@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  name      String?
+  password  String
+  posts     Post[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Post {
+  id        Int       @id @default(autoincrement())
+  title     String
+  content   String
+  published Boolean   @default(false)
+  author    User      @relation(fields: [authorId], references: [id])
+  authorId  Int
+  media     Media[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model FeaturedStory {
+  id            String   @id @default(cuid())
+  eyebrow       String
+  titleLine1    String
+  titleLine2    String
+  description   String
+  primaryCta    String
+  secondaryCta  String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model VideoCard {
+  id        String   @id @default(cuid())
+  title     String
+  duration  String
+  timeAgo   String
+  views     String
+  tone      String
+  media     Media[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VisionFeature {
+  id          String   @id @default(cuid())
+  icon        String
+  title       String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VisionTile {
+  id          String   @id @default(cuid())
+  size        String
+  title       String
+  description String
+  badge       String?
+  cta         String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Media {
+  id          String      @id @default(cuid())
+  url         String
+  type        String
+  postId      Int?
+  post        Post?       @relation(fields: [postId], references: [id])
+  videoCardId String?
+  videoCard   VideoCard?  @relation(fields: [videoCardId], references: [id])
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
