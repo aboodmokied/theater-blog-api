@@ -5,12 +5,4 @@ export class UpdateUploadDto {
   @IsString()
   @IsIn(['image', 'video'])
   type?: string;
-
-  @IsOptional()
-  @IsString()
-  videoCardId?: string;
-
-  @IsOptional()
-  @IsString()
-  postId?: string;
 }

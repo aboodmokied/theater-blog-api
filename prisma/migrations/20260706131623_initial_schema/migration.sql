@@ -14,9 +14,13 @@ CREATE TABLE "User" (
 CREATE TABLE "Post" (
     "id" SERIAL NOT NULL,
     "title" TEXT NOT NULL,
-    "content" TEXT NOT NULL,
+    "content" TEXT,
+    "type" TEXT NOT NULL,
     "published" BOOLEAN NOT NULL DEFAULT false,
-    "authorId" INTEGER NOT NULL,
+    "duration" TEXT,
+    "timeAgo" TEXT,
+    "views" TEXT,
+    "tone" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -36,20 +40,6 @@ CREATE TABLE "FeaturedStory" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "FeaturedStory_pkey" PRIMARY KEY ("id")
-);
-
--- CreateTable
-CREATE TABLE "VideoCard" (
-    "id" TEXT NOT NULL,
-    "title" TEXT NOT NULL,
-    "duration" TEXT NOT NULL,
-    "timeAgo" TEXT NOT NULL,
-    "views" TEXT NOT NULL,
-    "tone" TEXT NOT NULL,
-    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL,
-
-    CONSTRAINT "VideoCard_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -83,8 +73,7 @@ CREATE TABLE "Media" (
     "id" TEXT NOT NULL,
     "url" TEXT NOT NULL,
     "type" TEXT NOT NULL,
-    "postId" INTEGER,
-    "videoCardId" TEXT,
+    "postId" INTEGER NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -95,10 +84,4 @@ CREATE TABLE "Media" (
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
 -- AddForeignKey
-ALTER TABLE "Post" ADD CONSTRAINT "Post_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Media" ADD CONSTRAINT "Media_postId_fkey" FOREIGN KEY ("postId") REFERENCES "Post"("id") ON DELETE SET NULL ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Media" ADD CONSTRAINT "Media_videoCardId_fkey" FOREIGN KEY ("videoCardId") REFERENCES "VideoCard"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "Media" ADD CONSTRAINT "Media_postId_fkey" FOREIGN KEY ("postId") REFERENCES "Post"("id") ON DELETE CASCADE ON UPDATE CASCADE;

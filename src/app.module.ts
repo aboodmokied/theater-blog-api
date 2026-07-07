@@ -3,8 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
+import { PostsModule } from './posts/posts.module';
 import { FeaturedStoriesModule } from './featured-stories/featured-stories.module';
-import { VideoCardsModule } from './video-cards/video-cards.module';
 import { VisionFeaturesModule } from './vision-features/vision-features.module';
 import { VisionTilesModule } from './vision-tiles/vision-tiles.module';
 import { UploadModule } from './upload/upload.module';
@@ -13,8 +13,8 @@ import { UploadModule } from './upload/upload.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     PrismaModule,
+    PostsModule,
     FeaturedStoriesModule,
-    VideoCardsModule,
     VisionFeaturesModule,
     VisionTilesModule,
     UploadModule,

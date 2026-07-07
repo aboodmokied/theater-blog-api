@@ -19,21 +19,26 @@ async function main() {
   });
   console.log('Seeded featured story:', featured.id);
 
-  const videoCards = [
-    { id: 'greatest-play', title: 'المسرحية الأكبر في التاريخ', duration: '١:٤٦:٣٣', timeAgo: 'منذ ٨ أشهر', views: '١٣١K', tone: 'neutral' },
-    { id: 'leila-wal-nadeeb', title: 'ليلى والنديب - رؤية نقدية', duration: '٣٢:١٥', timeAgo: 'منذ ٧ أشهر', views: '٢٦K', tone: 'neutral' },
-    { id: 'unique-debut', title: 'الأول من نوعه - تحليل', duration: '١٢:٣٩', timeAgo: 'منذ ٥ أشهر', views: '٣٢K', tone: 'gold' },
-    { id: 'salih-son', title: 'لأنه غاتم الصالح', duration: '١٤:١٩', timeAgo: 'منذ شهر', views: '٦٧K', tone: 'neutral' },
+  const posts = [
+    { title: 'المسرحية الأكبر في التاريخ', type: 'video', duration: '١:٤٦:٣٣', timeAgo: 'منذ ٨ أشهر', views: '١٣١K', tone: 'neutral' },
+    { title: 'ليلى والنديب - رؤية نقدية', type: 'video', duration: '٣٢:١٥', timeAgo: 'منذ ٧ أشهر', views: '٢٦K', tone: 'neutral' },
+    { title: 'الأول من نوعه - تحليل', type: 'video', duration: '١٢:٣٩', timeAgo: 'منذ ٥ أشهر', views: '٣٢K', tone: 'gold' },
+    { title: 'لأنه غاتم الصالح', type: 'video', duration: '١٤:١٩', timeAgo: 'منذ شهر', views: '٦٧K', tone: 'neutral' },
   ];
 
-  for (const vc of videoCards) {
-    await prisma.videoCard.upsert({
-      where: { id: vc.id },
-      update: {},
-      create: vc,
+  for (const p of posts) {
+    const post = await prisma.post.create({ data: p });
+
+    // Create a placeholder media record for each video post
+    await prisma.media.create({
+      data: {
+        url: `/uploads/placeholder-${post.id}.mp4`,
+        type: 'video',
+        postId: post.id,
+      },
     });
   }
-  console.log(`Seeded ${videoCards.length} video cards`);
+  console.log(`Seeded ${posts.length} posts`);
 
   const visionFeatures = [
     { id: 'memory-preservation', icon: 'archive', title: 'حفظ الذاكرة المسرحية', description: 'توثيق العروض النادرة وأعمال الكواليس التي لم يشاهدها الجمهور من قبل، ضماناً لاستمرارية الإبداع للأجيال القادمة.' },

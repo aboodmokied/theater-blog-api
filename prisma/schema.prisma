@@ -2,55 +2,50 @@ generator client {
   provider = "prisma-client-js"
 }
 
+generator erd {
+  provider = "prisma-erd-generator"
+  output   = "./ERD.svg"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
-  id        Int       @id @default(autoincrement())
-  email     String    @unique
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
   name      String?
   password  String
-  posts     Post[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Post {
-  id        Int       @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   title     String
-  content   String
-  published Boolean   @default(false)
-  author    User      @relation(fields: [authorId], references: [id])
-  authorId  Int
-  media     Media[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
-}
-
-model FeaturedStory {
-  id            String   @id @default(cuid())
-  eyebrow       String
-  titleLine1    String
-  titleLine2    String
-  description   String
-  primaryCta    String
-  secondaryCta  String
-  createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
-}
-
-model VideoCard {
-  id        String   @id @default(cuid())
-  title     String
-  duration  String
-  timeAgo   String
-  views     String
-  tone      String
+  content   String?
+  type      String // "video" | "article"
+  published Boolean  @default(false)
+  duration  String? // video metadata
+  timeAgo   String? // video metadata
+  views     String? // video metadata
+  tone      String? // video metadata: "gold" | "neutral"
   media     Media[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model FeaturedStory {
+  id           String   @id @default(cuid())
+  eyebrow      String
+  titleLine1   String
+  titleLine2   String
+  description  String
+  primaryCta   String
+  secondaryCta String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model VisionFeature {
@@ -74,13 +69,11 @@ model VisionTile {
 }
 
 model Media {
-  id          String      @id @default(cuid())
-  url         String
-  type        String
-  postId      Int?
-  post        Post?       @relation(fields: [postId], references: [id])
-  videoCardId String?
-  videoCard   VideoCard?  @relation(fields: [videoCardId], references: [id])
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id        String   @id @default(cuid())
+  url       String
+  type      String // "video" | "image" | "thumbnail"
+  postId    Int
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
