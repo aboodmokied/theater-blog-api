@@ -8,6 +8,7 @@ import { FeaturedStoriesModule } from './featured-stories/featured-stories.modul
 import { VisionFeaturesModule } from './vision-features/vision-features.module';
 import { VisionTilesModule } from './vision-tiles/vision-tiles.module';
 import { UploadModule } from './upload/upload.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { UploadModule } from './upload/upload.module';
     VisionFeaturesModule,
     VisionTilesModule,
     UploadModule,
+    AnalyticsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

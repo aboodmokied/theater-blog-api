@@ -20,10 +20,10 @@ async function main() {
   console.log('Seeded featured story:', featured.id);
 
   const posts = [
-    { title: 'المسرحية الأكبر في التاريخ', type: 'video', duration: '١:٤٦:٣٣', timeAgo: 'منذ ٨ أشهر', views: '١٣١K', tone: 'neutral' },
-    { title: 'ليلى والنديب - رؤية نقدية', type: 'video', duration: '٣٢:١٥', timeAgo: 'منذ ٧ أشهر', views: '٢٦K', tone: 'neutral' },
-    { title: 'الأول من نوعه - تحليل', type: 'video', duration: '١٢:٣٩', timeAgo: 'منذ ٥ أشهر', views: '٣٢K', tone: 'gold' },
-    { title: 'لأنه غاتم الصالح', type: 'video', duration: '١٤:١٩', timeAgo: 'منذ شهر', views: '٦٧K', tone: 'neutral' },
+    { title: 'المسرحية الأكبر في التاريخ', type: 'video', duration: '١:٤٦:٣٣', timeAgo: 'منذ ٨ أشهر', views: 131000, tone: 'neutral' },
+    { title: 'ليلى والنديب - رؤية نقدية', type: 'video', duration: '٣٢:١٥', timeAgo: 'منذ ٧ أشهر', views: 26000, tone: 'neutral' },
+    { title: 'الأول من نوعه - تحليل', type: 'video', duration: '١٢:٣٩', timeAgo: 'منذ ٥ أشهر', views: 32000, tone: 'gold' },
+    { title: 'لأنه غاتم الصالح', type: 'video', duration: '١٤:١٩', timeAgo: 'منذ شهر', views: 67000, tone: 'neutral' },
   ];
 
   for (const p of posts) {

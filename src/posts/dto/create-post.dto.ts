@@ -1,4 +1,5 @@
-import { IsString, IsOptional, IsIn } from 'class-validator';
+import { IsString, IsOptional, IsIn, IsInt } from 'class-validator';
+import { Type } from 'class-transformer';
 
 export class CreatePostDto {
   @IsString()
@@ -8,8 +9,9 @@ export class CreatePostDto {
   @IsString()
   content?: string;
 
+  @IsOptional()
   @IsIn(['video', 'article'])
-  type: string;
+  type?: string;
 
   @IsOptional()
   published?: any;
@@ -23,8 +25,9 @@ export class CreatePostDto {
   timeAgo?: string;
 
   @IsOptional()
-  @IsString()
-  views?: string;
+  @Type(() => Number)
+  @IsInt()
+  views?: number;
 
   @IsOptional()
   @IsIn(['gold', 'neutral'])

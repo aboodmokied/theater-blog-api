@@ -37,7 +37,7 @@ export class PostsService {
         data: {
           title: dto.title,
           content: dto.content,
-          type: dto.type,
+          type: dto.type || 'video',
           published: dto.published === 'true' || dto.published === true || dto.published === '1',
           duration: dto.duration,
           timeAgo: dto.timeAgo,
