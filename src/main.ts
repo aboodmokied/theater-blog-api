@@ -15,9 +15,16 @@ async function bootstrap() {
   mkdirSync(join(process.cwd(), uploadDir), { recursive: true });
 
   app.setGlobalPrefix("api");
+  // app.enableCors({
+  //   origin: ["http://localhost:3000", "http://localhost:3002"],
+  //   credentials: true,
+  // });
+
   app.enableCors({
-    origin: ["http://localhost:3000", "http://localhost:3002"],
+    origin: true,
     credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   });
   app.useStaticAssets(join(process.cwd(), uploadDir), { prefix: "/uploads" });
   app.useGlobalPipes(
