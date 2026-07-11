@@ -14,7 +14,7 @@ export class PostsService {
   constructor(private readonly prisma: PrismaService) {}
 
   async create(
-    files: { video?: Express.Multer.File[]; images?: Express.Multer.File[] },
+    files: { video?: Express.Multer.File[]; image?: Express.Multer.File[] },
     dto: CreatePostDto,
   ) {
     if (dto.type === 'video' && (!files?.video || files.video.length === 0)) {
@@ -27,10 +27,9 @@ export class PostsService {
       mediaEntries.push({ url: `/uploads/${files.video[0].filename}`, type: 'video' });
     }
 
-    if (files?.images) {
-      for (const img of files.images) {
-        mediaEntries.push({ url: `/uploads/${img.filename}`, type: 'image' });
-      }
+    // Single cover image
+    if (files?.image?.[0]) {
+      mediaEntries.push({ url: `/uploads/${files.image[0].filename}`, type: 'image' });
     }
 
     return this.prisma.$transaction(async (tx) => {
@@ -39,7 +38,7 @@ export class PostsService {
           title: dto.title,
           content: dto.content,
           type: dto.type,
-          published: dto.published ?? false,
+          published: dto.published === 'true' || dto.published === true || dto.published === '1',
           duration: dto.duration,
           timeAgo: dto.timeAgo,
           views: dto.views,
@@ -91,7 +90,7 @@ export class PostsService {
 
   async update(
     id: number,
-    files: { video?: Express.Multer.File[]; images?: Express.Multer.File[] },
+    files: { video?: Express.Multer.File[]; image?: Express.Multer.File[] },
     dto: UpdatePostDto,
   ) {
     const existing = await this.prisma.post.findUnique({
@@ -110,36 +109,38 @@ export class PostsService {
       if (dto.title !== undefined) updateData.title = dto.title;
       if (dto.content !== undefined) updateData.content = dto.content;
       if (dto.type !== undefined) updateData.type = dto.type;
-      if (dto.published !== undefined) updateData.published = dto.published;
+      if (dto.published !== undefined) {
+        updateData.published = dto.published === 'true' || dto.published === true || dto.published === '1';
+      }
       if (dto.duration !== undefined) updateData.duration = dto.duration;
       if (dto.timeAgo !== undefined) updateData.timeAgo = dto.timeAgo;
       if (dto.views !== undefined) updateData.views = dto.views;
       if (dto.tone !== undefined) updateData.tone = dto.tone;
 
-      if (files?.video?.length || files?.images?.length) {
-        for (const media of existing.media) {
-          const filename = media.url.replace('/uploads/', '');
-          const filePath = join(process.cwd(), 'uploads', filename);
-          try { await unlink(filePath); } catch { /* ignore */ }
+      // Replace video if a new one was uploaded
+      if (files?.video?.[0]) {
+        const existingVideo = existing.media.find((m) => m.type === 'video');
+        if (existingVideo) {
+          const filename = existingVideo.url.replace('/uploads/', '');
+          try { await unlink(join(process.cwd(), 'uploads', filename)); } catch { /* ignore */ }
+          await tx.media.delete({ where: { id: existingVideo.id } });
         }
+        await tx.media.create({
+          data: { url: `/uploads/${files.video[0].filename}`, type: 'video', postId: id },
+        });
+      }
 
-        await tx.media.deleteMany({ where: { postId: id } });
-
-        const newMedia: { url: string; type: string; postId: number }[] = [];
-
-        if (files.video?.[0]) {
-          newMedia.push({ url: `/uploads/${files.video[0].filename}`, type: 'video', postId: id });
+      // Replace cover image if a new one was uploaded
+      if (files?.image?.[0]) {
+        const existingImage = existing.media.find((m) => m.type === 'image');
+        if (existingImage) {
+          const filename = existingImage.url.replace('/uploads/', '');
+          try { await unlink(join(process.cwd(), 'uploads', filename)); } catch { /* ignore */ }
+          await tx.media.delete({ where: { id: existingImage.id } });
         }
-
-        if (files.images) {
-          for (const img of files.images) {
-            newMedia.push({ url: `/uploads/${img.filename}`, type: 'image', postId: id });
-          }
-        }
-
-        if (newMedia.length > 0) {
-          await tx.media.createMany({ data: newMedia });
-        }
+        await tx.media.create({
+          data: { url: `/uploads/${files.image[0].filename}`, type: 'image', postId: id },
+        });
       }
 
       return tx.post.update({

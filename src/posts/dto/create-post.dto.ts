@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsIn, IsBoolean } from 'class-validator';
+import { IsString, IsOptional, IsIn } from 'class-validator';
 
 export class CreatePostDto {
   @IsString()
@@ -12,8 +12,7 @@ export class CreatePostDto {
   type: string;
 
   @IsOptional()
-  @IsBoolean()
-  published?: boolean;
+  published?: any;
 
   @IsOptional()
   @IsString()

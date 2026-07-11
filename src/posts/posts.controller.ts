@@ -26,13 +26,13 @@ export class PostsController {
     FileFieldsInterceptor(
       [
         { name: 'video', maxCount: 1 },
-        { name: 'images', maxCount: 10 },
+        { name: 'image', maxCount: 1 },
       ],
       multerOptions,
     ),
   )
   create(
-    @UploadedFiles() files: { video?: Express.Multer.File[]; images?: Express.Multer.File[] },
+    @UploadedFiles() files: { video?: Express.Multer.File[]; image?: Express.Multer.File[] },
     @Body() createPostDto: CreatePostDto,
   ) {
     return this.postsService.create(files, createPostDto);
@@ -56,14 +56,14 @@ export class PostsController {
     FileFieldsInterceptor(
       [
         { name: 'video', maxCount: 1 },
-        { name: 'images', maxCount: 10 },
+        { name: 'image', maxCount: 1 },
       ],
       multerOptions,
     ),
   )
   update(
     @Param('id', ParseIntPipe) id: number,
-    @UploadedFiles() files: { video?: Express.Multer.File[]; images?: Express.Multer.File[] },
+    @UploadedFiles() files: { video?: Express.Multer.File[]; image?: Express.Multer.File[] },
     @Body() updatePostDto: UpdatePostDto,
   ) {
     return this.postsService.update(id, files, updatePostDto);
